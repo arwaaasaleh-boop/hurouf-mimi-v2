@@ -941,7 +941,7 @@ function hkTxt(ch,m){return ch==="أ"&&m==="\u0650"?"إِ":ch+m}
 function sayLetter(d,ev){SFX.chime();speakSeq([["هذا حرفُ "+d.name,"g"],[d.name,"m"]]);award("ltr:"+d.slug,2,ev)}
 
 /* ===================== صفحة الدرس ===================== */
-const ACTS=[["find","🔍","ابحث عن الحرف"],["trace","✍️","اكتب الحرف"],["match","🧩","صِل الكلمة"],["fill","❓","أكمل الكلمة"],["sound","👂","اسمع واختر"]];
+const ACTS=[["find","🔍","ابحث عن الحرف"],["trace","✍️","اكتب الحرف"],["match","🧩","صِل الكلمة"],["fill","❓","أكمل الكلمة"]];
 function sayBtn(t){return `<button class="say-btn" data-say="${t.replace(/"/g,"")}" aria-label="اسمع التعليمات">🔊</button>`}
 function instr(shown,said){return `<div class="act-q">${shown} ${sayBtn(said)}</div>`}
 function sayInstr(box){const b=box&&box.querySelector(".say-btn");if(b)speak(b.dataset.say,"g",()=>{if(box._play&&box.querySelector("#sAgain"))box._play()})}
@@ -1030,7 +1030,7 @@ function setupActivities(d){
   const mountAct=(k,talk)=>{const box=$("#actBox");box.innerHTML="";box._play=null;
     const ctx={wrongs:0,win(ev){if(this.wrongs>0){S.comeback++;save()}const got=award("act:"+k+":"+d.slug,10,ev);good(ev);if(!got)checkBadges();draw(k)},
       fail(el){this.wrongs++;bad(el)}};
-    ({find:actFind,trace:actTrace,match:actMatch,fill:actFill,sound:actSound})[k](box,d,ctx);
+    ({find:actFind,trace:actTrace,match:actMatch,fill:actFill})[k](box,d,ctx);
     if(talk)setTimeout(()=>sayInstr(box),250)};
   draw(def);mountAct(def);onFirstView($("#actBox"),()=>sayInstr($("#actBox")));
 }
@@ -1130,26 +1130,6 @@ function hadithGame(d){
   });
   onFirstView(box,()=>speakSeq([["اسمع الحديث، واختر الكلمة الناقصة","g"],[d.short.replace(/\{.+?\}/,"…"),"g"]]));
 }
-function actSound(box,d,ctx){
-  let round=0,target;const N=3;
-  const draw=()=>{target=pick(HARAKAT);
-    box.innerHTML=`${instr("اسمع جيدًا، ثم اضغط على الصوت الذي سمعته 👂","اسمع جيدًا، ثم اضغط على الصوت الذي سمعته")}
-     <div style="text-align:center;margin:6px 0 12px"><button class="pill sky" id="sAgain" style="font-size:24px">🔊 اسمع الصوت</button></div>
-     <div class="harakat">${shuffle(HARAKAT).map(([m,n,f,c])=>`<button class="hk" data-m="${m}" style="--c:${c}"><span class="hk-l">${hkTxt(d.ch,m)}</span><span class="hk-n">${f} ${n}</span></button>`).join("")}</div>
-     <div class="win-msg">${"⭐".repeat(round)}${"☆".repeat(N-round)}</div>`;
-    const play=()=>speak(syl(hkTxt(d.ch,target[0])),"g");
-    box.querySelector("#sAgain").onclick=play;
-    box.querySelectorAll(".hk").forEach(b=>b.onclick=e=>{
-      if(b.dataset.m===target[0]){SFX.pop();b.classList.add("pop");round++;
-        if(round>=N){box.querySelector(".win-msg").textContent="🎉 ميّزتَ الأصوات كلها!";ctx.win(e)}
-        else{grandpaSay(pick(GOOD));setTimeout(()=>{draw();setTimeout(play,500)},1300)}}
-      else{ctx.fail(b);if(ctx.wrongs>=3)box.querySelector(`.hk[data-m="${target[0]}"]`).classList.add("hint");setTimeout(play,1600)}
-    });
-    return play};
-  const play=draw();box._play=play;
-}
-
-/* ---------- القصة ---------- */
 function story(d){
   const box=$("#storyBox");let p=0;const n=d.story.length;
   const draw=()=>{const s=d.story[p];
