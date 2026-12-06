@@ -980,7 +980,7 @@ function renderLesson(d){
     </div>
     <div class="ch">${charBox("m","bounce-in idle")}</div>
   </nav>`;
-  const playShort=()=>speakSeq([["قال رسول الله ﷺ: "+d.short,"g"]]);
+  const playShort=()=>{const t="قال رسول الله ﷺ: "+d.short;if(clipFor(t,"g"))speakSeq([[t,"g"]]);else if(clipFor(d.short,"g"))speakSeq([[d.short,"g"]]);else speakSeq([[d.hadith,"g"]])};
   const playH=()=>speak(d.hadith,"g");
   $("#bRepeat").onclick=e=>{speakSeq([[d.short,"g"],["أنا أردّد يا جدّي","m"],[d.short,"m"],["أحسنتِ يا ميمي! والآن دورك أنت يا بطل","g"]]);award("rep:"+d.slug,3,e)};
   $("#bLetter").onclick=e=>sayLetter(d,e);
