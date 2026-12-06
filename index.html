@@ -416,7 +416,7 @@ const RAW = [
  "g|🚪|طق طق! من يطرق الباب؟##m|😊|أنا ميمي يا جدي!##g|🌟|أحسنتِ! النبي ﷺ علّمنا أن نستأذن ونذكر اسمنا، ولا نقول: أنا، فقط.##m|🤲|السلام عليكم، أأدخل يا جدي؟",
  "نطرق الباب ونستأذن قبل أن ندخل.","اللهم اجعلنا من السابقين إلى الخيرات",
  "مثّلوا مع الطفل قصص الاستئذان: طرق الباب، ورنّ الجرس، وقول «السلام عليكم، أأدخل؟». ثم لاحظوه وهو يطبّق ذلك في البيت وكافئوه."],
-["ت","ta","التاء","تمرة:🌴|تفاحة:🍎|تاج:👑|تمساح:🐊",
+["ت","ta","التاء","تمرة:tamr|تفاحة:🍎|تاج:👑|تمساح:🐊",
  "اتّقوا النارَ ولو بشِقِّ {تمرةٍ}، فمن لم يجدْ فبكلمةٍ طيّبة","رواه البخاري ومسلم",
  "حتى نصف تمرة نتصدّق بها تحمينا من النار، والكلمة الطيبة صدقة أيضًا!",
  "m|🌴|جدي، عندي تمرات كثيرة!##g|😊|ما رأيكِ أن نعطي عمّ سالم الحارس بعضها؟##m|🤔|لكن… ليس عندي إلا القليل.##g|💛|قال النبي ﷺ: ولو بشقّ تمرة! الصدقة الصغيرة كبيرة عند الله.",
@@ -574,10 +574,11 @@ const RAW = [
  "أعطوا الطفل حصّالة للصدقة يضع فيها بيده، ثم يقدّمها بنفسه لمحتاج."]
 ];
 const MUSHAF=`<svg class="mushaf" viewBox="0 0 64 64" width="1em" height="1em" role="img" aria-label="مصحف" style="vertical-align:-0.12em"><rect x="12" y="6" width="44" height="54" rx="5" fill="#E9DFC6"/><rect x="8" y="4" width="44" height="54" rx="5" fill="#1F6B45"/><rect x="12" y="8" width="36" height="46" rx="3" fill="none" stroke="#E6B84A" stroke-width="2.2"/><path d="M30 18l3.6 5.4 6.4 1.6-4.2 5 .4 6.5-6.2-2.4-6.2 2.4.4-6.5-4.2-5 6.4-1.6z" fill="#E6B84A"/><circle cx="30" cy="29" r="3.2" fill="#1F6B45"/><path d="M18 46h24" stroke="#E6B84A" stroke-width="2" stroke-linecap="round"/><rect x="8" y="4" width="5" height="54" rx="2" fill="#174F33"/></svg>`;
+const TAMR=`<svg class="tamr" viewBox="0 0 64 64" width="1em" height="1em" role="img" aria-label="تمرة" style="vertical-align:-0.12em"><ellipse cx="32" cy="50" rx="27" ry="8" fill="#E8DCC2"/><ellipse cx="32" cy="48" rx="23" ry="5.5" fill="#F5EEDD"/><g><ellipse cx="20" cy="38" rx="8" ry="13" transform="rotate(-25 20 38)" fill="#7A3B12"/><ellipse cx="18" cy="33" rx="2.2" ry="5" transform="rotate(-25 18 33)" fill="#A65A26" opacity=".7"/></g><g><ellipse cx="44" cy="38" rx="8" ry="13" transform="rotate(25 44 38)" fill="#6B3210"/><ellipse cx="42" cy="33" rx="2.2" ry="5" transform="rotate(25 42 33)" fill="#9C5222" opacity=".7"/></g><g><ellipse cx="32" cy="33" rx="9" ry="14" fill="#8A4416"/><ellipse cx="29" cy="27" rx="2.6" ry="6" fill="#B8692E" opacity=".75"/><path d="M32 19.5c-1-2 0-4 2-4.5" stroke="#5A6B2E" stroke-width="2" fill="none" stroke-linecap="round"/></g></svg>`;
 const SIWAK=`<svg class="siwak" viewBox="0 0 64 64" width="1em" height="1em" role="img" aria-label="سواك" style="vertical-align:-0.12em"><g transform="rotate(-35 32 32)"><rect x="8" y="27" width="40" height="10" rx="5" fill="#A0703F"/><path d="M14 28.5c6 1 12 1 18 0M14 35.5c6-1 12-1 18 0" stroke="#7E5530" stroke-width="1.3" fill="none" stroke-linecap="round"/><rect x="46" y="27.5" width="6" height="9" fill="#D9B98A"/><g stroke="#EFE0C2" stroke-width="1.8" stroke-linecap="round"><path d="M52 28.5l7-2M52 30.5l8-.6M52 32l8.5 0M52 33.5l8 .6M52 35.5l7 2"/></g></g></svg>`;
 const ZILL=`<svg class="zill" viewBox="0 0 64 64" width="1em" height="1em" role="img" aria-label="ظل" style="vertical-align:-0.12em"><circle cx="11" cy="11" r="7" fill="#F6C343"/><g stroke="#F6C343" stroke-width="2" stroke-linecap="round"><path d="M11 0v2M0 11h2M3 3l1.5 1.5M19 3l-1.5 1.5M3 19l1.5-1.5"/></g><path d="M30 52 L62 60 L62 63 L22 63 Z" fill="#3B3F4A" opacity=".55"/><rect x="27" y="34" width="6" height="20" rx="2" fill="#8A5A2B"/><circle cx="30" cy="26" r="13" fill="#3E9A4F"/><circle cx="22" cy="31" r="8" fill="#348843"/><circle cx="38" cy="31" r="8" fill="#348843"/><path d="M4 54h58" stroke="#C9B48A" stroke-width="2" stroke-linecap="round"/></svg>`;
 const L = RAW.map((r,i)=>({i,ch:r[0],slug:r[1],name:r[2],
-  words:r[3].split("|").map(w=>{let [t,e]=w.split(":");if(e==="mushaf")e=MUSHAF;if(e==="zill")e=ZILL;if(e==="siwak")e=SIWAK;return {t,e}}),
+  words:r[3].split("|").map(w=>{let [t,e]=w.split(":");if(e==="mushaf")e=MUSHAF;if(e==="zill")e=ZILL;if(e==="siwak")e=SIWAK;if(e==="tamr")e=TAMR;return {t,e}}),
   hadith:r[4],src:r[5],explain:r[6],
   story:r[7].split("##").map(p=>{const [s,e,t]=p.split("|");return {s,e,t}}),
   moral:r[8],dua:r[9],tip:r[10]}));
