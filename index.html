@@ -727,7 +727,7 @@ function speakSeq(items,onend){
   const gen=++speechGen;const q=[];items.forEach(([t,w])=>{const c=clipFor(t,w);if(c){q.push(["",w,c,t]);return}chunks(cleanTxt(t)).forEach(x=>q.push([x,w]))});
   const next=()=>{if(gen!==speechGen)return;const it=q.shift();if(!it){onend&&onend();return}
     const [t,who,clip]=it;
-    if(clip){const a=new Audio(clip);curAudio=a;setTalking(who,true);const fin=()=>{setTalking(who,false);if(gen===speechGen)setTimeout(next,260)};
+    if(clip){if(!window.__SA)window.__SA=new Audio();const a=window.__SA;a.onended=a.onerror=null;try{a.pause()}catch(e){}a.src=clip;curAudio=a;setTalking(who,true);const fin=()=>{setTalking(who,false);if(gen===speechGen)setTimeout(next,260)};
       a.onended=fin;a.onerror=()=>{/* إن تعذّر الملف نرجع لقراءة الجهاز */q.unshift(...chunks(cleanTxt(it[3])).map(x=>[x,who]));fin()};a.play().catch(a.onerror);return}
     const u=new SpeechSynthesisUtterance(t);u.lang="ar-SA";const v=voiceFor(who);if(v){u.voice=v;u.lang=v.lang}
     const sameVoice=voiceFor("g")===voiceFor("m");
