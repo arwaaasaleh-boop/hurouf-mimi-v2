@@ -1041,7 +1041,7 @@ function actFind(box,d,ctx){
 }
 function actMatch(box,d,ctx){
   const ws=shuffle(d.words).slice(0,3);let sel=null,matched=0;
-  box.innerHTML=`${instr("صِل كل صورة بكلمتها 🧩","اضغط على الصورة، ثم اضغط على كلمتها")}<div class="match-cols">
+  box.innerHTML=`${instr("قم بتوصيل الكلمة بصورتها 🧩","اضغط على الصورة، ثم اضغط على كلمتها")}<div class="match-cols">
    <div class="mcol">${shuffle(ws).map(w=>`<button class="mtile em" data-id="${w.t}" data-side="e">${w.e}</button>`).join("")}</div>
    <div class="mcol">${shuffle(ws).map(w=>`<button class="mtile wd" data-id="${w.t}" data-side="w">${wordHTML(w.t,d.ch)}</button>`).join("")}</div></div><div class="win-msg"></div>`;
   box.querySelectorAll(".mtile").forEach(b=>b.onclick=e=>{
