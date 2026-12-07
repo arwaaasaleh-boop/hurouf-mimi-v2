@@ -928,6 +928,10 @@ function syl(t){return t+"هْ"}
 function hkTxt(ch,m){return ch==="أ"&&m==="\u0650"?"إِ":ch+m}
 /* تحميل مسبق لتسجيلات أسماء الحروف في الصفحة الرئيسية حتى تُنطق فورًا */
 window.addEventListener("load",()=>setTimeout(()=>{try{const seen=new Set();L.forEach(d=>[clipFor("هذا حرفُ "+d.name,"g"),clipFor(d.name,"m")].forEach(c=>{if(c&&!seen.has(c)){seen.add(c);const a=new Audio();a.preload="auto";a.src=c}}))}catch(e){}},1500));
+/* تحميل مسبق لتسجيلات الدرس المفتوح حتى تبدأ فورًا */
+function preloadLesson(d){try{const seen=new Set();[["هذا حرفُ "+d.name,"g"],[d.name,"m"],[d.name,"g"],[d.short,"g"],[d.short,"m"],[d.hadith,"g"],[d.explain,"g"],[d.moral+". "+d.dua,"g"],["ماذا يعني هذا يا جدّي؟","m"],["أنا أردّد يا جدّي","m"]].concat(d.words.map(w=>[w.t,"m"])).concat(d.story.slice(0,3).map(x=>[x.t,x.s])).forEach(([t,w])=>{const c=clipFor(t,w);if(c&&!seen.has(c)){seen.add(c);const a=new Audio();a.preload="auto";a.src=c}})}catch(e){}}
+window.addEventListener("hashchange",()=>{const m=location.hash.match(/^#lesson-(.+)$/);if(m){const d=L.find(x=>x.slug===m[1]);if(d)setTimeout(()=>preloadLesson(d),200)}});
+window.addEventListener("load",()=>{const m=location.hash.match(/^#lesson-(.+)$/);if(m){const d=L.find(x=>x.slug===m[1]);if(d)setTimeout(()=>preloadLesson(d),200)}});
 function sayLetter(d,ev){SFX.chime();speakSeq([["هذا حرفُ "+d.name,"g"],[d.name,"m"]]);award("ltr:"+d.slug,2,ev)}
 
 /* ===================== صفحة الدرس ===================== */
