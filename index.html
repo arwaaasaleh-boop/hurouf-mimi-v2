@@ -728,8 +728,6 @@ function speakSeq(items,onend){
   try{speechSynthesis.cancel()}catch(e){}
   try{curAudio&&curAudio.pause()}catch(e){}
   setTalking("g",false);setTalking("m",false);
-  if(!arVoices().length&&!warnedVoice&&voices.length){warnedVoice=true;toast("لا يوجد صوت عربي مثبّت في هذا الجهاز — افتح «🎙️ الأصوات» لمعرفة الطريقة")}
-  if(!warnedQ&&arVoices().length&&Math.max(...arVoices().map(vScore))<8){warnedQ=true;setTimeout(()=>toast("لصوت أوضح وأقرب للبشري: افتح «🎙️ الأصوات» واختر صوتًا طبيعيًا"),1500)}
   const gen=++speechGen;const q=[];items.forEach(([t,w])=>{const c=clipFor(t,w);if(c){q.push(["",w,c,t]);return}chunks(cleanTxt(t)).forEach(x=>q.push([x,w]))});
   const next=()=>{if(gen!==speechGen)return;const it=q.shift();if(!it){onend&&onend();return}
     const [t,who,clip]=it;
@@ -881,7 +879,6 @@ function topbar(home){return `<div class="topbar">
    <button class="chip btn" onclick="showAbout()">ℹ️ من نحن</button>
    <button class="chip btn" onclick="showParents()">👨‍👩‍👧 أولياء الأمور</button>
    <button class="chip btn" onclick="showBadges()">🏅<span class="lbl"> أوسمتي</span></button>
-   <button class="chip btn" onclick="showVoices()" aria-label="الأصوات">🎙️</button>
    </div></div>`}
 
 /* ===================== الصفحة الرئيسية ===================== */
@@ -1162,7 +1159,7 @@ function showParents(){closeModal();const b=document.createElement("div");b.clas
    <h3>التشجيع والأخطاء</h3>
    <p>الخطأ جزء من التعلّم: لا تُخصم أي نقطة، ويقول الجد «حاول مرة أخرى»، وبعد ثلاث محاولات يظهر تلميح. امدحوا محاولة الطفل لا نتيجته فقط، واجعلوا الأوسمة مناسبة للاحتفال معه.</p>
    <h3>الصوت</h3>
-   <p>تعتمد القراءة على الصوت العربي في الجهاز. لصوت أوضح افتحوا زر 🎙️ في أعلى الصفحة واتبعوا الخطوات.</p>
+   <p>كل ما في الموقع مسجّل بصوتين بشريين: صوت الجدّ صالح، وصوت ميمي. يعمل الصوت تلقائيًا دون أي إعداد، ويكفي رفع صوت الجهاز.</p>
    <h3>حفظ التقدّم</h3>
    <p>النقاط والأوسمة محفوظة في هذا المتصفح وهذا الجهاز فقط.</p>
    <p style="font-size:17px;color:#7a6a4a">الفكرة مستوحاة من منهج كتاب «حكايات حروف الهجاء» للدكتور عبدالله محمد عبدالمعطي، والأحاديث من الصحيحين والسنن.</p>
