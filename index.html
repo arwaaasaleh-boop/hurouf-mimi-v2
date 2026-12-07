@@ -875,7 +875,7 @@ function topbar(home){return `<div class="topbar">
   <div class="tb-group">${home?"":`<button class="chip btn" onclick="go('')">🏠</button>`}
    <span class="chip">⭐ <span class="pts-val">${S.points}</span></span></div>
   <div class="tb-group"><button class="chip btn theme-btn" onclick="toggleTheme()" aria-label="تبديل الوضع">${S.theme==="night"?"☀️":"🌙"}</button>
-   <button class="chip btn wa-chip" onclick="showCommunity()">💬 مجتمعنا</button>
+   <a class="chip btn wa-chip" href="#community" target="_blank" rel="noopener" style="text-decoration:none">💬 مجتمعنا</a>
    <button class="chip btn" onclick="showAbout()">ℹ️ من نحن</button>
    <button class="chip btn" onclick="showParents()">👨‍👩‍👧 أولياء الأمور</button>
    <button class="chip btn" onclick="showBadges()">🏅<span class="lbl"> أوسمتي</span></button>
@@ -1253,6 +1253,7 @@ function route(){
   const h=location.hash.replace("#","");
   const m=h.match(/^lesson-([a-z]+)$/);
   if(m&&bySlug[m[1]]&&isOpen(bySlug[m[1]]))renderLesson(bySlug[m[1]]);else renderHome();
+  if(h==="community")setTimeout(showCommunity,50);
   window.scrollTo(0,0);
 }
 applyTheme();
