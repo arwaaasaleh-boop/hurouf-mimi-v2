@@ -1244,7 +1244,9 @@ function celebrateBadge(x){closeModal();const b=document.createElement("div");b.
   b.innerHTML=`<div class="modal" style="text-align:center"><h2>مبارك! حصلتَ على وسام جديد</h2><div class="big-badge">${x.i}</div>
    <div style="font-size:30px;font-weight:700;font-family:Amiri;color:var(--green-d)">${x.n}</div><p>${x.d}</p>
    <button class="pill gold" onclick="closeModal()">رائع! نكمل الرحلة</button></div>`;
-  document.body.appendChild(b);confetti(70);SFX.applause();speak("مبارك! حصلت على وسام "+x.n,"g")}
+  document.body.appendChild(b);confetti(70);SFX.applause();speakAfterCurrent("مبارك! حصلت على وسام "+x.n,"g")}
+/* لا يقطع إعلانُ الوسام كلامَ الجد الجاري، بل يأتي بعده */
+function speakAfterCurrent(t,w){const a=window.__SA;if(a&&!a.paused&&!a.ended){const go=()=>{a.removeEventListener("ended",go);setTimeout(()=>speak(t,w),250)};a.addEventListener("ended",go)}else speak(t,w)}
 
 /* ===================== التوجيه ===================== */
 function go(h){if(("#"+h)===location.hash||(h===""&&!location.hash))route();else location.hash=h}
