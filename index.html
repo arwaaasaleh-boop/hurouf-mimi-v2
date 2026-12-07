@@ -1136,7 +1136,7 @@ function story(d){
     $("#sl",box).onclick=()=>speak(s.t,s.s);
     $("#sn",box).onclick=e=>{if(p<n-1){p++;SFX.pop();draw();speak(d.story[p].t,d.story[p].s)}
       else{$("#mor",box).innerHTML=`<div class="moral"><div style="font-size:22px;font-weight:700">🌟 الدرس: ${d.moral}</div><div class="dua">🤲 ${d.dua}</div></div>`;
-        award("st:"+d.slug,5,e);confetti(18);speak(d.moral+". "+d.dua,"g")}};
+        speak(d.moral+". "+d.dua,"g");try{$("#mor",box).scrollIntoView({behavior:"smooth",block:"center"})}catch(_){};award("st:"+d.slug,5,e);confetti(18)}};
   };
   draw();
 }
