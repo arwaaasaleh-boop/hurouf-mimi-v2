@@ -915,7 +915,7 @@ function renderHome(){
   <div class="home-wa" style="text-align:center;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px"><button class="pill green" onclick="showParents()" style="font-size:22px">دليل أولياء الأمور والمعلمات</button>${waButton("مجتمعنا على واتساب")}</div>`;
   requestAnimationFrame(()=>setTimeout(()=>{const f=$(".pfill");if(f)f.style.width=(done/28*100)+"%"},150));
   $("#locoBig").onclick=()=>{SFX.chime();speak("بسم الله نبدأ رحلتنا","g")};
-  $("#startBtn").onclick=()=>{SFX.chime();speak("بسم الله نبدأ رحلتنا","g");$("#letters").scrollIntoView({behavior:"smooth"})};
+  $("#startBtn").onclick=()=>{SFX.chime();speakSeq([["بسم الله نبدأ رحلتنا","g"],["هيا يا جدّي، انطلق القطار!","m"]]);$("#letters").scrollIntoView({behavior:"smooth"})};
   document.querySelectorAll(".car[data-slug]:not(.locked)").forEach(c=>{
     c.addEventListener("click",e=>{const s=e.target.closest("[data-spk]");if(s){e.stopPropagation();sayLetter(bySlug[s.dataset.spk],e);return}go("lesson-"+c.dataset.slug)});
     c.addEventListener("keydown",e=>{if(e.key==="Enter")go("lesson-"+c.dataset.slug)});
