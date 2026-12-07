@@ -892,7 +892,7 @@ function renderHome(){
      ${isOpen(d)?"":'<span class="lock" aria-hidden="true">🔒</span>'}<div class="wagon g${i%3}">
        ${S.done[d.slug]?'<span class="badge-star">⭐</span>':(S.visited[d.slug]?'<span class="visited-dot"></span>':"")}
        <button class="spk" aria-label="اسمع حرف ${d.name}" data-spk="${d.slug}">🔊</button>
-       <div class="wrow"><span class="ltr">${d.ch}</span><span class="pic">${d.words[0].e}</span></div>
+       <div class="wrow"><span class="ltr">${d.ch==="ه"?"هـ":d.ch}</span><span class="pic">${d.words[0].e}</span></div>
        <i class="wheel" style="right:14%"></i><i class="wheel" style="left:14%"></i>
      </div></div>`).join("");
   $("#app").innerHTML=`${topbar(true)}
