@@ -259,6 +259,7 @@ button.wa-btn{border:none;font-family:inherit;cursor:pointer}
 
 /* ---------- صفحة الدرس ---------- */
 .lesson-head{text-align:center;padding:4px 0 10px}
+.lesson-head .giant{margin-bottom:34px}
 .giant{font-family:"Amiri";font-weight:700;font-size:clamp(150px,36vw,230px);line-height:1.2;color:var(--gold);display:inline-block;
   text-shadow:0 0 30px rgba(255,215,80,.9),0 6px 0 #A8780A;animation:glow 2.6s ease-in-out infinite, bounceIn 1s cubic-bezier(.34,1.56,.64,1)}
 @keyframes glow{50%{text-shadow:0 0 55px rgba(255,230,120,1),0 6px 0 #A8780A;transform:scale(1.04)}}
@@ -961,7 +962,7 @@ function renderLesson(d){
 
   <section class="scroll" id="hadithSec">
     <h3>حديث نبوي شريف — حرف ${d.name}</h3>
-    <div class="hadith memo-line">${d.slug==="haa"?"كان النبي ﷺ إذا رأى الهلال قال:":"قال ﷺ:"} «${hadithHTML(d.slug==="tha"?d.hadith:d.short)}»</div>
+    <div class="hadith memo-line">${d.slug==="haa"?"كان النبي ﷺ إذا رأى الهلال قال:":d.slug==="jeem"?"":"قال ﷺ:"} «${hadithHTML(["tha","jeem"].includes(d.slug)?d.hadith:d.short)}»</div>
     <div class="btn-row" style="margin-bottom:8px"><button class="pill gold" id="bRepeat">🔁 ردّد مع ميمي</button></div>
     <details class="full-h"><summary>الحديث كاملًا (للكبار)</summary>
       <div class="hadith" style="font-size:clamp(20px,4vw,26px)">«${hadithHTML(d.hadith)}»</div>
