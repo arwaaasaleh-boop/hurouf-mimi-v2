@@ -210,6 +210,7 @@ body.day .hero,body.day .panel{box-shadow:0 8px 0 rgba(160,120,40,.18),0 10px 24
 
 .kid-title{font-family:"Baloo Bhaijaan 2","Amiri",sans-serif;font-weight:800;font-size:clamp(44px,11vw,80px);line-height:1.25;margin:6px 0 0;
   animation:titleIn 1.2s cubic-bezier(.34,1.56,.64,1)}
+.kid-title{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .kid-title span{display:inline-block;-webkit-text-stroke:2px #fff;paint-order:stroke fill;text-shadow:0 5px 0 rgba(0,0,0,.18);animation:wiggle 3s ease-in-out infinite}
 .kid-title .w1{color:#FF8A3D}.kid-title .w2{color:#2E8B57;animation-delay:.3s}.kid-title .w3{color:#3E9FD0;animation-delay:.6s}.kid-title .w4{color:#E8609A;animation-delay:.9s}
 @keyframes wiggle{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(-3deg) translateY(-4px)}75%{transform:rotate(3deg)}}
@@ -625,7 +626,7 @@ const NONJ_BASE="اأإآدذرزو";
 function formsOf(ch){const nj=NONJ_BASE.includes(ch);return nj?[["وحده",ch],["في الآخر","ـ"+ch]]:[["وحده",ch],["في الأول",ch+"ـ"],["في الوسط","ـ"+ch+"ـ"],["في الآخر","ـ"+ch]]}
 const bySlug = Object.fromEntries(L.map(d=>[d.slug,d]));
 /* الحروف المفتوحة للدروس: جميع الحروف مفتوحة، والباقي ثابت بلا انتقال */
-const OPEN_COUNT=28;function isOpen(d){return d.i<OPEN_COUNT}
+let OPEN_COUNT=28;try{const v=+localStorage.getItem("admin_open");if(v>=1&&v<=28)OPEN_COUNT=v}catch(e){}function isOpen(d){return d.i<OPEN_COUNT}
 const SIMILAR={"أ":"لكط","ب":"تثني","ت":"بثن","ث":"تبش","ج":"حخع","ح":"جخه","خ":"حجغ","د":"ذرز","ذ":"دزر","ر":"زدو","ز":"رذن","س":"شصض","ش":"سثص","ص":"ضسط","ض":"صظش","ط":"ظكص","ظ":"طضذ","ع":"غحه","غ":"عخف","ف":"قغو","ق":"فكن","ك":"لقط","ل":"كأن","م":"هنو","ن":"بتي","ه":"محو","و":"رفم","ي":"بنت"};
 const NONJOIN="اأإآدذرزوؤةء";
 
@@ -1288,12 +1289,65 @@ function route(){
   const m=h.match(/^lesson-([a-z]+)$/);
   if(m&&bySlug[m[1]]&&isOpen(bySlug[m[1]]))renderLesson(bySlug[m[1]]);else renderHome();
   if(h==="community")setTimeout(showCommunity,50);
+  if(h==="admin")setTimeout(adminAsk,50);
   window.scrollTo(0,0);
 }
 applyTheme();
 window.addEventListener("hashchange",route);
 document.addEventListener("pointerdown",()=>ac(),{once:true});
 route();
+/* ===================== لوحة تحكم المصمم (على هذا الجهاز فقط) ===================== */
+const ADMIN_CODE="1446";
+function adminStop(){speechGen++;try{window.__SA&&window.__SA.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}setTalking("g",false);setTalking("m",false)}
+function adminAsk(){
+  if(sessionStorage.getItem("admin_ok")==="1"){openAdmin();return}
+  closeModal();const b=document.createElement("div");b.className="modal-bg";b.onclick=e=>{if(e.target===b)closeModal()};
+  b.innerHTML=`<div class="modal" style="max-width:420px;text-align:center"><button class="x" onclick="closeModal()">✕</button>
+   <h2>🛠️ لوحة تحكم المصمم</h2><p>أدخلي رمز الدخول</p>
+   <input id="admCode" type="password" inputmode="numeric" style="font-size:26px;text-align:center;width:180px;padding:8px;border-radius:12px;border:2px solid #2E8B57">
+   <div style="margin-top:14px"><button class="pill green" id="admGo">دخول</button></div><p id="admErr" style="color:#c0392b"></p></div>`;
+  document.body.appendChild(b);const i=$("#admCode");i.focus();
+  const go=()=>{if(i.value===ADMIN_CODE){sessionStorage.setItem("admin_ok","1");openAdmin()}else $("#admErr").textContent="الرمز غير صحيح"};
+  $("#admGo").onclick=go;i.onkeydown=e=>{if(e.key==="Enter")go()};
+}
+function openAdmin(){
+  closeModal();const b=document.createElement("div");b.className="modal-bg";b.onclick=e=>{if(e.target===b)closeModal()};
+  const opts=L.map(d=>`<option value="${d.slug}">${d.ch} — ${d.name}</option>`).join("");
+  const sec=(t,h)=>`<div style="background:#FFF8E6;border:2px solid #F3D9A4;border-radius:16px;padding:12px 14px;margin:10px 0"><h3 style="margin:0 0 8px">${t}</h3>${h}</div>`;
+  b.innerHTML=`<div class="modal" style="max-width:640px;max-height:88vh;overflow-y:auto"><button class="x" onclick="closeModal()">✕</button>
+   <h2 style="margin-top:44px">🛠️ لوحة تحكم المصمم</h2><p style="font-size:16px;color:#7a6a4a">كل ما تغيّرينه هنا يخصّ هذا الجهاز فقط، ولا يتغيّر شيء عند الأطفال.</p>
+   ${sec("🔓 الحروف المفتوحة",`<input id="admOpen" type="range" min="1" max="28" value="${OPEN_COUNT}" style="width:70%"> <b id="admOpenV">${OPEN_COUNT}</b> حرفًا<br><button class="pill green" id="admOpenSave" style="margin-top:8px">حفظ وتحديث</button>`)}
+   ${sec("🚂 انتقال سريع إلى حرف",`<div style="display:flex;flex-wrap:wrap;gap:6px">${L.map(d=>`<button class="pill ghost" style="min-width:52px;padding:6px 10px;font-family:Amiri;font-size:24px" data-go="${d.slug}">${d.ch}</button>`).join("")}</div>`)}
+   ${sec("🔊 فحص الأصوات",`<select id="admL" style="font-size:20px;padding:6px;border-radius:10px">${opts}</select>
+     <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">
+      <button class="pill ghost" data-a="name">اسم الحرف</button><button class="pill ghost" data-a="hadith">الحديث</button>
+      <button class="pill ghost" data-a="repeat">الترديد</button><button class="pill ghost" data-a="explain">شرح الجد</button>
+      <button class="pill ghost" data-a="words">الكلمات</button><button class="pill ghost" data-a="story">القصة كاملة</button>
+      <button class="pill ghost" data-a="moral">الدرس والدعاء</button><button class="pill" style="background:#c0392b;color:#fff" data-a="stop">⏹ إيقاف</button></div>
+     <p id="admNow" style="font-size:16px;color:#555;min-height:22px"></p>`)}
+   ${sec("⭐ التقدّم",`<div style="display:flex;flex-wrap:wrap;gap:6px"><button class="pill ghost" id="admAll">إتمام كل الحروف</button><button class="pill ghost" id="admPts">+١٠٠ نقطة</button><button class="pill ghost" id="admReset">تصفير التقدّم</button></div>`)}
+   <div style="text-align:center;margin-top:8px"><button class="pill ghost" id="admOut">🚪 خروج من وضع المصمم</button></div></div>`;
+  document.body.appendChild(b);
+  $("#admOpen").oninput=e=>$("#admOpenV").textContent=e.target.value;
+  $("#admOpenSave").onclick=()=>{try{localStorage.setItem("admin_open",$("#admOpen").value)}catch(e){}location.hash="";location.reload()};
+  b.querySelectorAll("[data-go]").forEach(x=>x.onclick=()=>{closeModal();location.hash="lesson-"+x.dataset.go});
+  const show=t=>$("#admNow").textContent=t;
+  b.querySelectorAll("[data-a]").forEach(x=>x.onclick=()=>{const d=bySlug[$("#admL").value],a=x.dataset.a;adminStop();
+    const seq={name:[["هذا حرفُ "+d.name,"g"],[d.name,"m"]],hadith:[[d.hadith,"g"]],repeat:[[d.short,"g"],["أنا أردّد يا جدّي","m"],[d.short,"m"]],
+      explain:[[d.explain,"g"]],words:d.words.map(w=>[w.t,"m"]),story:d.story.map(s=>[s.t,s.s]),moral:[[d.moral+". "+d.dua,"g"]]}[a];
+    if(!seq){show("");return}
+    const miss=seq.filter(([t,w])=>!clipFor(t,w)).map(([t])=>t);
+    show(miss.length?"⚠️ بلا تسجيل (سيُقرأ بصوت الجهاز): "+miss.join(" | "):"✅ كل الجمل لها تسجيل");
+    speakSeq(seq)});
+  $("#admAll").onclick=()=>{L.forEach(d=>S.done[d.slug]=1);save();checkBadges();refreshPoints();toast("تمّ إتمام الحروف كلها")};
+  $("#admPts").onclick=()=>{S.points+=100;save();refreshPoints();checkBadges();toast("أُضيفت ١٠٠ نقطة")};
+  $("#admReset").onclick=()=>{S=defState();save();refreshPoints();toast("صُفّر التقدّم")};
+  $("#admOut").onclick=()=>{sessionStorage.removeItem("admin_ok");closeModal();toast("خرجتِ من وضع المصمم")};
+}
+/* الدخول: ضغطة مطوّلة (ثانيتان) على عنوان الصفحة الرئيسية، أو الرابط ‎#admin */
+document.addEventListener("pointerdown",e=>{const t=e.target.closest&&e.target.closest(".kid-title");if(!t)return;
+  const tm=setTimeout(adminAsk,2000);const cl=()=>{clearTimeout(tm);["pointerup","pointerleave","pointercancel"].forEach(ev=>t.removeEventListener(ev,cl))};
+  ["pointerup","pointerleave","pointercancel"].forEach(ev=>t.addEventListener(ev,cl))});
 </script>
 </body>
 </html>
